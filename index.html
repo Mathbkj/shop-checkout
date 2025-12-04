@@ -10,95 +10,99 @@
       type="image/x-icon"
       sizes="96x96"
     />
+    <link rel="stylesheet" href="styles/index.css" />
 
     <title>Device Shop Checkout | devChallenges.io</title>
-
-    <!--You are welcome to delete these styles or modify them in your own stylesheet -->
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        height: 100vh;
-      }
-
-      .author-info {
-        font-size: 14px;
-        text-align: center;
-        margin-top: 16px;
-        color: rgb(55, 65, 81);
-      }
-
-      .author-info a {
-        text-decoration: none;
-      }
-    </style>
   </head>
   <body>
-    <!--     
-    Checkout
-    
-    3 items
-    
-    iPhone 12 Pro
-    
-    Golden
-    
-    $999.00
-    
-    x 1
-    
-    Apple Watch
-    
-    Blue
-    
-    $399.00
-    
-    iMac
-    
-    Green
-    
-    $1199.00
-    
-    Enter coupon code
-    
-    Apply Coupon
-    
-    Sub total
-    
-    $2597.00
-    
-    Tax
-    
-    $623.28
-    
-    Total
-    
-    $3220.28
-    
-    Contact Information
-    
-    First & Last name
-    
-    Enter first & last name
-    
-    Email Address
-    
-    Enter email address
-    
-    Country
-    
-    Finland
-    
-    Postal Code
-    
-    00270
-    
-    Continue
-     -->
+    <div class="checkout">
+      <div class="checkout-header">
+        <h1>Checkout</h1>
+        <span>x ITEMS</span>
+      </div>
+      <div class="checkout-body">
+        <section id="item_list">
+          <div class="item">
+            <div class="item-info">
+              <span class="item-name">iPhone 12 Pro</span>
+              <span class="item-color">Golden</span>
+            </div>
+            <div class="item-price-quantity">
+              <span class="item-price">$999.00</span>
+              <span class="item-quantity">x 1</span>
+            </div>
+          </div>
+          <div class="item">
+            <div class="item-info">
+              <span class="item-name">Apple Watch</span>
+              <span class="item-color"></span>
+            </div>
+            <div class="item-price-quantity">
+              <span class="item-price">$399.00</span>
+              <span class="item-quantity">x 1</span>
+            </div>
+          </div>
+          <div class="item">
+            <div class="item-info">
+              <span class="item-name">iMac</span>
+              <span class="item-color">Green</span>
+            </div>
+            <div class="item-price-quantity">
+              <span class="item-price">$1199.00</span>
+              <span class="item-quantity">x 1</span>
+            </div>
+          </div>
+          <input placeholder="Enter coupon code" />
+          <button>Apply Coupon</button>
+          <div class="summary">
+            <div class="summary-row">
+              <span>Sub total</span>
+              <span>$2597.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax</span>
+              <span>$623.28</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span>$3220.28</span>
+            </div>
+          </div>
+        </section>
+        <section id="form">
+          <form id="address_form">
+            <div class="form-group">
+              <label for="first_last_name">First & Last name</label>
+              <input
+                type="text"
+                id="first_last_name"
+                name="first_last_name"
+                placeholder="Enter first & last name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email_address">Email Address</label>
+              <input
+                type="email"
+                id="email_address"
+                name="email_address"
+                placeholder="Enter email address"
+              />
+            </div>
+            <div class="form-group">
+              <label for="country">Country</label>
+              <input
+                type="text"
+                id="country"
+                name="country"
+                placeholder="Finland"
+              />
+            </div>
+            <button type="submit">Continue</button>
+          </form>
+        </section>
+      </div>
+    </div>
 
     <div class="author-info">
       Coded by <a href="#">Your Name Here</a> | Challenge by
