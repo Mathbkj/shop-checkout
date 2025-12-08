@@ -162,7 +162,7 @@ input::placeholder {
   justify-content: center;
   padding: 3rem;
   width: 100%;
-  border-radius: 0 0 30px 30px;
+
   overflow: hidden;
   margin-bottom: -90px;
 }
