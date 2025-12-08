@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
 
     <link
       rel="icon"
@@ -17,43 +23,91 @@
   <body>
     <div class="checkout">
       <div class="checkout-header">
+        <img
+          src="resources/background-image.png"
+          srcset="
+            resources/background-image.png    1x,
+            resources/background-image@2x.png 2x
+          "
+          alt="Device Shop Logo"
+        />
+
         <h1>Checkout</h1>
-        <span>x ITEMS</span>
+        <span>3 ITEMS</span>
       </div>
       <div class="checkout-body">
         <section id="item_list">
           <div class="item">
+            <div class="item-source">
+              <img
+                srcset="resources/Gold.png 1x, resources/Gold@2x.png 2x"
+                src="resources/Gold.png"
+                alt="iPhone 12 Pro"
+                class="item-image"
+                width="39px"
+                height="69px"
+              />
+            </div>
             <div class="item-info">
               <span class="item-name">iPhone 12 Pro</span>
               <span class="item-color">Golden</span>
+              <span>x 1</span>
             </div>
             <div class="item-price-quantity">
               <span class="item-price">$999.00</span>
-              <span class="item-quantity">x 1</span>
+              <button class="exclude"></button>
             </div>
           </div>
           <div class="item">
+            <div class="item-source">
+              <img
+                srcset="
+                  resources/Apple-watch.png   1x,
+                  resources/Apple-watchx2.png 2x
+                "
+                src="resources/Apple-watch.png"
+                alt="Apple Watch"
+                class="item-image"
+                width="30px"
+                height="53px"
+              />
+            </div>
             <div class="item-info">
               <span class="item-name">Apple Watch</span>
-              <span class="item-color"></span>
+              <span class="item-color">Blue</span>
+              <span>x 1</span>
             </div>
             <div class="item-price-quantity">
               <span class="item-price">$399.00</span>
-              <span class="item-quantity">x 1</span>
+              <button class="exclude"></button>
             </div>
           </div>
           <div class="item">
+            <div class="item-source">
+              <img
+                srcset="resources/iMac.png 1x, resources/iMac@2x.png 2x"
+                src="resources/iMac.png"
+                alt="iMac"
+                class="item-image"
+                width="80px"
+                height="68px"
+              />
+            </div>
             <div class="item-info">
               <span class="item-name">iMac</span>
               <span class="item-color">Green</span>
+              <span>x 1</span>
             </div>
             <div class="item-price-quantity">
               <span class="item-price">$1199.00</span>
-              <span class="item-quantity">x 1</span>
+              <button class="exclude"></button>
             </div>
           </div>
-          <input placeholder="Enter coupon code" />
-          <button>Apply Coupon</button>
+          <hr />
+          <div class="coupon-container">
+            <input placeholder="Enter coupon code" />
+            <button>Apply Coupon</button>
+          </div>
           <div class="summary">
             <div class="summary-row">
               <span>Sub total</span>
@@ -70,6 +124,8 @@
           </div>
         </section>
         <section id="form">
+          <h2>Contact Information</h2>
+          <br />
           <form id="address_form">
             <div class="form-group">
               <label for="first_last_name">First & Last name</label>
@@ -91,11 +147,32 @@
             </div>
             <div class="form-group">
               <label for="country">Country</label>
+              <select id="country" name="country">
+                <option value="" disabled selected hidden>Finland</option>
+                <option value="Finland">Finland</option>
+                <option value="Sweden">Sweden</option>
+                <option value="Norway">Norway</option>
+                <option value="Denmark">Denmark</option>
+                <option value="Iceland">Iceland</option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Germany">Germany</option>
+                <option value="France">France</option>
+                <option value="Spain">Spain</option>
+                <option value="Italy">Italy</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="Japan">Japan</option>
+                <option value="Brazil">Brazil</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="street_address">Street Address</label>
               <input
                 type="text"
-                id="country"
-                name="country"
-                placeholder="Finland"
+                id="street_address"
+                name="street_address"
+                placeholder="00270  "
               />
             </div>
             <button type="submit">Continue</button>
@@ -110,5 +187,21 @@
         >devChallenges.io</a
       >.
     </div>
+    <script async="false">
+      console.log("HI");
+      const excludeButtons = document.getElementsByClassName("exclude");
+
+      async function loadSVG(url) {
+        const response = await fetch(url);
+        const svgText = await response.text();
+        return svgText;
+      }
+      for (const button of excludeButtons) {
+        console.log("Loading SVG for button", button);
+        (async () => {
+          button.innerHTML = await loadSVG("resources/close-icon.svg");
+        })();
+      }
+    </script>
   </body>
 </html>
